@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#173c32"><meta name="description" content="BADANI ALL IN ONE STORE shop management">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BADANI ALL IN ONE STORE</title>
+<style>
+:root{--green:#173c32;--gold:#e7bd62;--bg:#f3f6f4;--ink:#18231f;--muted:#65736d;--line:#dce5df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:var(--green);color:white;padding:18px 16px 16px;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #0002}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px;border:1px solid #ffffff30}
+h1{font-size:18px;line-height:1.25;margin:0}header small{color:#d5e7dc}.wrap{max-width:850px;margin:auto;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 2px 8px #183c3210}
+.stat small,.muted{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:4px}.green{color:#14764b}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0;position:sticky;top:82px;background:var(--bg);padding:6px 0;z-index:4}
+nav button{padding:10px 3px;font-size:12px;border-radius:11px;background:white;color:var(--green);border:1px solid var(--line)}
+nav button.active{background:var(--green);color:white;border-color:var(--green)}
+h2{font-size:17px;margin:5px 0 12px}.card{margin:10px 0}.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}
+label{display:block;font-size:13px;color:var(--muted);margin:9px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #cbd8d0;border-radius:10px;font:inherit;background:white;color:var(--ink);min-width:0}
+button{border:0;border-radius:11px;padding:12px 14px;background:var(--green);color:white;font:inherit;font-weight:600;cursor:pointer}
+button.secondary{background:#e8efea;color:var(--green)}button.danger{background:#fff0ef;color:#b42318}button:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{width:100%;margin-top:10px}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.pill{font-size:11px;background:#e8f4ec;color:#176b43;padding:4px 8px;border-radius:20px;white-space:nowrap}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:22px}.hide{display:none!important}.notice{background:#e7f5ec;color:#176b43;padding:10px;border-radius:10px;margin:8px 0;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}nav{top:82px}.wrap{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">🏪</div><div><h1>BADANI ALL IN ONE STORE</h1><small>SHOP MANAGEMENT SYSTEM</small></div></div></header>
+<main class="wrap">
+<section class="stats">
+ <div class="stat"><small>মোট বিক্রি</small><strong id="totalSales">₹0</strong></div>
+ <div class="stat"><small>মোট লাভ</small><strong class="green" id="totalProfit">₹0</strong></div>
+ <div class="stat"><small>মোট বাকি</small><strong id="totalDue">₹0</strong></div>
+ <div class="stat"><small>প্রোডাক্ট</small><strong id="productCount">0</strong></div>
+</section>
+<nav>
+<button class="active" data-tab="stock">📦 স্টক</button><button data-tab="sell">🛒 বিক্রি</button><button data-tab="history">📒 রিপোর্ট</button><button data-tab="dues">👤 বাকি</button><button data-tab="backup">⚙️ সেটিং</button>
+</nav>
+<div id="notice" class="notice hide"></div>
+<section id="stock" class="panel">
+ <div class="card"><h2>নতুন প্রোডাক্ট যোগ করুন</h2>
+  <label>প্রোডাক্টের নাম</label><input id="pname" placeholder="যেমন: খাতা, কলম, জার্সি">
+  <div class="grid2"><div><label>কেনার দাম (₹)</label><input id="buy" type="number" min="0" step=".01" value="0"></div><div><label>বিক্রির দাম (₹)</label><input id="sellprice" type="number" min="0" step=".01" value="0"></div></div>
+  <label>স্টক Quantity</label><input id="qty" type="number" min="0" step="1" value="0">
+  <button class="full" id="addProduct">＋ প্রোডাক্ট যোগ করুন</button>
+ </div>
+ <div class="card"><h2>স্টকের তালিকা</h2><div id="products"></div></div>
+</section>
+<section id="sell" class="panel hide">
+ <div class="card"><h2>নতুন বিক্রির হিসাব</h2><label>প্রোডাক্ট</label><select id="saleProduct"></select>
+ <div class="grid2"><div><label>Quantity</label><input id="saleQty" type="number" min="1" value="1"></div><div><label>জমা টাকা (₹)</label><input id="salePaid" type="number" min="0" step=".01" value="0"></div></div>
+ <div class="notice" id="salePreview">মোট: ₹0 · বাকি: ₹0</div><button class="full" id="addSale">বিক্রি যোগ করুন</button></div>
+</section>
+<section id="history" class="panel hide"><div class="card"><div class="row between"><h2>বিক্রির রিপোর্ট</h2><button class="secondary" id="printReport">🖨️ প্রিন্ট</button></div><div id="report"></div></div></section>
+<section id="dues" class="panel hide">
+ <div class="card"><h2>কাস্টমারের বাকি যোগ করুন</h2><label>কাস্টমারের নাম</label><input id="customerName" placeholder="নাম লিখুন"><label>বাকি টাকা (₹)</label><input id="customerDue" type="number" min="1" step=".01" placeholder="টাকা"><button class="full" id="addDue">বাকি যোগ করুন</button></div>
+ <div class="card"><h2>বাকি তালিকা</h2><div id="dueList"></div></div>
+</section>
+<section id="backup" class="panel hide">
+ <div class="card"><h2>ডেটা ব্যাকআপ</h2><p class="muted">আপনার ডেটা এই ডিভাইসের ব্রাউজারে সেভ হয়। ফোন বদলানোর আগে ব্যাকআপ ডাউনলোড করে রাখুন।</p>
+ <button class="full" id="export">⬇️ ব্যাকআপ ডাউনলোড</button><label>ব্যাকআপ ফাইল থেকে ফিরিয়ে আনুন</label><input id="importFile" type="file" accept="application/json"><button class="full secondary" id="install" class="hide">📲 অ্যাপ ইনস্টল করুন</button>
+ <button class="full danger" id="reset">সব ডেটা মুছে ফেলুন</button></div>
+</section>
+<footer>BADANI ALL IN ONE STORE · আপনার দোকানের হিসাব, আপনার হাতেই</footer>
+</main>
+<script>
+const KEY='badani-store-v1';let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[],dues:[]}}catch(e){return {products:[],sales:[],dues:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return '₹'+(Number(n)||0).toFixed(2)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function msg(t){let e=document.getElementById('notice');e.textContent=t;e.classList.remove('hide');setTimeout(()=>e.classList.add('hide'),2600)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hide',x.id!==b.dataset.tab));render()});
+document.getElementById('addProduct').onclick=()=>{let name=pname.value.trim(),buyv=+buy.value,sellv=+sellprice.value,q=+qty.value;if(!name||sellv<=0||buyv<0||q<0)return msg('সঠিক নাম, দাম ও Quantity লিখুন');data.products.push({id:Date.now(),name,buy:buyv,sell:sellv,qty:q});pname.value='';buy.value='0';sellprice.value='0';qty.value='0';save();msg('প্রোডাক্ট যোগ হয়েছে')};
+function render(){let sales=data.sales.reduce((a,s)=>a+s.total,0),profit=data.sales.reduce((a,s)=>a+s.profit,0),due=data.sales.reduce((a,s)=>a+s.due,0)+data.dues.reduce((a,d)=>a+d.amount,0);
+ totalSales.textContent=money(sales);totalProfit.textContent=money(profit);totalDue.textContent=money(due);productCount.textContent=data.products.length;
+ products.innerHTML=data.products.length?data.products.map(p=>`<div class="item row between"><div><b>${esc(p.name)}</b><div class="muted">কেনা ${money(p.buy)} · বিক্রি ${money(p.sell)}</div></div><div class="row"><span class="pill">${p.qty} পিস</span><button class="danger" onclick="delProduct(${p.id})">মুছুন</button></div></div>`).join(''):'<div class="empty">এখনও কোনো প্রোডাক্ট নেই</div>';
+ saleProduct.innerHTML=data.products.map(p=>`<option value="${p.id}">${esc(p.name)} · স্টক ${p.qty} · ${money(p.sell)}</option>`).join('');preview();
+ report.innerHTML=`<p>মোট বিক্রি: <b>${money(sales)}</b></p><p>মোট লাভ: <b class="green">${money(profit)}</b></p><p>মোট বাকি: <b>${money(due)}</b></p><hr>${data.sales.length?data.sales.slice().reverse().map(s=>`<div class="item"><b>${esc(s.name)} × ${s.qty}</b><div class="muted">${esc(s.date)} · মোট ${money(s.total)} · জমা ${money(s.paid)} · বাকি ${money(s.due)} · লাভ ${money(s.profit)}</div></div>`).join(''):'<div class="empty">এখনও কোনো বিক্রি নেই</div>'}`;
+ dueList.innerHTML=data.dues.length?data.dues.map(d=>`<div class="item row between"><div><b>${esc(d.name)}</b><div class="muted">${money(d.amount)}</div></div><button class="secondary" onclick="removeDue(${d.id})">পরিশোধ হয়েছে</button></div>`).join(''):'<div class="empty">কোনো আলাদা বাকি নেই</div>';
+}
+function preview(){let p=data.products.find(x=>x.id==saleProduct.value),q=+saleQty.value||0,paid=+salePaid.value||0,total=p?p.sell*q:0;salePreview.textContent=`মোট: ${money(total)} · বাকি: ${money(Math.max(0,total-paid))}`;addSale.disabled=!p||q<1||q>p.qty||paid<0}
+function delProduct(id){if(confirm('এই প্রোডাক্টটি মুছবেন?')){data.products=data.products.filter(p=>p.id!==id);save()}}
+function removeDue(id){data.dues=data.dues.filter(d=>d.id!==id);save();msg('বাকি তালিকা থেকে সরানো হয়েছে')}
+saleProduct.onchange=preview;saleQty.oninput=preview;salePaid.oninput=preview;
+addSale.onclick=()=>{let p=data.products.find(x=>x.id==saleProduct.value),q=+saleQty.value,paid=+salePaid.value;if(!p||q<1||q>p.qty||paid<0)return;let total=p.sell*q;data.sales.push({id:Date.now(),name:p.name,qty:q,total,paid:Math.min(paid,total),due:Math.max(0,total-paid),profit:(p.sell-p.buy)*q,date:new Date().toLocaleString('bn-IN')});p.qty-=q;saleQty.value=1;salePaid.value=0;save();msg('বিক্রির হিসাব যোগ হয়েছে')};
+addDue.onclick=()=>{let name=customerName.value.trim(),amount=+customerDue.value;if(!name||amount<=0)return msg('নাম ও বাকি টাকার পরিমাণ লিখুন');data.dues.push({id:Date.now(),name,amount});customerName.value='';customerDue.value='';save();msg('কাস্টমারের বাকি যোগ হয়েছে')};
+export.onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BADANI-STORE-BACKUP.json';a.click();URL.revokeObjectURL(a.href)};
+importFile.onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.products)||!Array.isArray(d.sales)||!Array.isArray(d.dues))throw 0;if(confirm('বর্তমান ডেটা বদলে ব্যাকআপ ফিরিয়ে আনবেন?')){data=d;save();msg('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}}catch(e){msg('ব্যাকআপ ফাইলটি সঠিক নয়')}};
+reset.onclick=()=>{if(confirm('সতর্কতা: সব প্রোডাক্ট, বিক্রি ও বাকি মুছে যাবে। নিশ্চিত?')){data={products:[],sales:[],dues:[]};save();msg('ডেটা মুছে ফেলা হয়েছে')}};
+printReport.onclick=()=>window.print();
+let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;install.classList.remove('hide')});install.onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt=null}else msg('ব্রাউজারের মেনু থেকে Add to Home screen বেছে নিন')};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script></body></html>
