@@ -71,6 +71,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <footer>BADANI ALL IN ONE STORE · আপনার দোকানের হিসাব, আপনার হাতেই</footer>
 </main>
 <script>
+ const $=id=>document.getElementById(id);
+const pname=$('pname'),buy=$('buy'),sellprice=$('sellprice'),qty=$('qty'),addProduct=$('addProduct');
+const totalSales=$('totalSales'),totalProfit=$('totalProfit'),totalDue=$('totalDue'),productCount=$('productCount');
+const products=$('products'),saleProduct=$('saleProduct'),saleQty=$('saleQty'),salePaid=$('salePaid'),salePreview=$('salePreview');
+const report=$('report'),dueList=$('dueList'),addSale=$('addSale'),addDue=$('addDue');
+const customerName=$('customerName'),customerDue=$('customerDue'),exportBtn=$('export');
+const importFile=$('importFile'),reset=$('reset'),printReport=$('printReport'),install=$('install');
 const KEY='badani-store-v1';let data=load();
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[],dues:[]}}catch(e){return {products:[],sales:[],dues:[]}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
@@ -92,7 +99,7 @@ function removeDue(id){data.dues=data.dues.filter(d=>d.id!==id);save();msg('ব�
 saleProduct.onchange=preview;saleQty.oninput=preview;salePaid.oninput=preview;
 addSale.onclick=()=>{let p=data.products.find(x=>x.id==saleProduct.value),q=+saleQty.value,paid=+salePaid.value;if(!p||q<1||q>p.qty||paid<0)return;let total=p.sell*q;data.sales.push({id:Date.now(),name:p.name,qty:q,total,paid:Math.min(paid,total),due:Math.max(0,total-paid),profit:(p.sell-p.buy)*q,date:new Date().toLocaleString('bn-IN')});p.qty-=q;saleQty.value=1;salePaid.value=0;save();msg('বিক্রির হিসাব যোগ হয়েছে')};
 addDue.onclick=()=>{let name=customerName.value.trim(),amount=+customerDue.value;if(!name||amount<=0)return msg('নাম ও বাকি টাকার পরিমাণ লিখুন');data.dues.push({id:Date.now(),name,amount});customerName.value='';customerDue.value='';save();msg('কাস্টমারের বাকি যোগ হয়েছে')};
-export.onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BADANI-STORE-BACKUP.json';a.click();URL.revokeObjectURL(a.href)};
+exportBtn.onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BADANI-STORE-BACKUP.json';a.click();URL.revokeObjectURL(a.href)};
 importFile.onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.products)||!Array.isArray(d.sales)||!Array.isArray(d.dues))throw 0;if(confirm('বর্তমান ডেটা বদলে ব্যাকআপ ফিরিয়ে আনবেন?')){data=d;save();msg('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}}catch(e){msg('ব্যাকআপ ফাইলটি সঠিক নয়')}};
 reset.onclick=()=>{if(confirm('সতর্কতা: সব প্রোডাক্ট, বিক্রি ও বাকি মুছে যাবে। নিশ্চিত?')){data={products:[],sales:[],dues:[]};save();msg('ডেটা মুছে ফেলা হয়েছে')}};
 printReport.onclick=()=>window.print();
